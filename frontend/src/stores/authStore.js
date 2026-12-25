@@ -13,11 +13,24 @@ export const useAuthStore = defineStore('auth', () => {
     const login = async () => {
         loading.value = true
         error.value = null
+
         try {
-            const { data } = await authService.login({ email: email.value, password: password.value })
+            const { data } = await authService.login({
+                email: email.value,
+                password: password.value
+            })
+
             user.value = data.data.user
             token.value = data.data.token
+
+            localStorage.setItem('token', token.value)
+            localStorage.setItem(
+                'token_expiry',
+                Date.now() + 15 * 24 * 60 * 60 * 1000
+            )
+
             api.defaults.headers.common.Authorization = `Bearer ${token.value}`
+
             password.value = ''
             return true
         } catch (err) {
