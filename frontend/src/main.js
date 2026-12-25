@@ -15,6 +15,7 @@ import DataTable from 'openvue/datatable'
 import Column from 'openvue/column'
 import Toast from 'openvue/toast'
 import ToastService from 'openvue/toastservice'
+import Select from 'openvue/select'
 
 
 
@@ -41,5 +42,7 @@ app.component('DataTable', DataTable)
 app.component('Column', Column)
 app.use(ToastService)
 app.component('Toast', Toast)
+app.component('Select', Select)
+
 
 app.mount('#app')

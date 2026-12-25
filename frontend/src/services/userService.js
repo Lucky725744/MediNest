@@ -2,9 +2,23 @@
 import api from './api'
 
 export default {
-    getUsers: (params) => api.get('/users', { params }),
-    getUser: (id) => api.get(`/users/${id}`),
-    createUser: (data) => api.post('/users', data),
-    updateUser: (id, data) => api.put(`/users/${id}`, data),
-    deleteUser: (id) => api.delete(`/users/${id}`)
+    getUsers(params = {}) {
+        return api.get('/users', { params })
+    },
+
+    getUser(id) {
+        return api.get(`/users/${id}`)
+    },
+
+    createUser(data) {
+        return api.post('/users', data)
+    },
+
+    updateUser(id, data) {
+        return api.put(`/users/${id}`, data)
+    },
+
+    deleteUser(id) {
+        return api.delete(`/users/${id}`)
+    }
 }
