@@ -1,0 +1,57 @@
+
+[
+    {
+        "name": "Rahul Sharma",
+        "email": "rahul.sharma@medinest.com",
+        "password": "password",
+        "role": "admin"
+    },
+    {
+        "name": "Amit Verma",
+        "email": "amit.verma@medinest.com",
+        "password": "password",
+        "role": "admin"
+    },
+    {
+        "name": "Priya Singh",
+        "email": "priya.singh@medinest.com",
+        "password": "password",
+        "role": "admin"
+    },
+    {
+        "name": "Dr. Anjali Mehta",
+        "email": "anjali.mehta@medinest.com",
+        "password": "password",
+        "role": "pharmacist"
+    },
+    {
+        "name": "Dr. Rohit Gupta",
+        "email": "rohit.gupta@medinest.com",
+        "password": "password",
+        "role": "pharmacist"
+    },
+    {
+        "name": "Dr. Neha Patel",
+        "email": "neha.patel@medinest.com",
+        "password": "password",
+        "role": "pharmacist"
+    },
+    {
+        "name": "Aarav Mishra",
+        "email": "aarav.mishra@gmail.com",
+        "password": "password",
+        "role": "customer"
+    },
+    {
+        "name": "Sneha Kumari",
+        "email": "sneha.kumari@gmail.com",
+        "password": "password",
+        "role": "customer"
+    },
+    {
+        "name": "Vikash Yadav",
+        "email": "vikash.yadav@gmail.com",
+        "password": "password",
+        "role": "customer"
+    }
+]
