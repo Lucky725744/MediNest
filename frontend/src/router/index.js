@@ -1,18 +1,25 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
-
 import Login from '../pages/auth/Login.vue'
 import Register from '../pages/auth/Register.vue'
-
-const routes = [
-    { path: '/login', name: 'login', component: Login },
-    { path: '/register', name: 'register', component: Register },
-    { path: '/', redirect: '/login' }
-]
+import AdminLayout from '../layouts/AdminLayout.vue'
+import Dashboard from '../pages/admin/Dashboard.vue'
 
 const router = createRouter({
     history: createWebHistory(),
-    routes
+    routes: [
+        { path: '/login', component: Login },
+        { path: '/register', component: Register },
+        {
+            path: '/admin',
+            component: AdminLayout,
+            children: [
+                { path: '', redirect: '/admin/dashboard' },
+                { path: 'dashboard', component: Dashboard }
+            ]
+        },
+        { path: '/', redirect: '/admin/dashboard' }
+    ]
 })
 
 export default router

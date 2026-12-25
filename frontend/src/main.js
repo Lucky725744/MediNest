@@ -1,3 +1,4 @@
+
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import OpenVue from 'openvue/config'
@@ -10,17 +11,14 @@ import Button from 'openvue/button'
 import Card from 'openvue/card'
 
 import App from './App.vue'
+import router from './router'
 import './style.css'
 
 const app = createApp(App)
 
 app.use(createPinia())
-
-app.use(OpenVue, {
-    theme: {
-        preset: Aura
-    }
-})
+app.use(router)
+app.use(OpenVue, { theme: { preset: Aura } })
 
 app.component('InputText', InputText)
 app.component('Password', Password)

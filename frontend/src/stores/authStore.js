@@ -6,6 +6,9 @@ import api from '../services/api'
 export const useAuthStore = defineStore('auth', () => {
     const user = ref(null), token = ref(null), loading = ref(false), error = ref(null)
     const email = ref(''), password = ref(''), rememberMe = ref(false)
+    const name = ref('')
+    const phone = ref('')
+    const passwordConfirmation = ref('')
 
     const login = async () => {
         loading.value = true
@@ -25,6 +28,29 @@ export const useAuthStore = defineStore('auth', () => {
         }
     }
 
+    const register = async () => {
+        loading.value = true
+        error.value = null
+        try {
+            const { data } = await authService.register({
+                name: name.value,
+                email: email.value,
+                phone: phone.value,
+                password: password.value,
+                password_confirmation: passwordConfirmation.value
+            })
+            user.value = data.data.user
+            token.value = data.data.token
+            api.defaults.headers.common.Authorization = `Bearer ${token.value}`
+            return true
+        } catch (err) {
+            error.value = err.response?.data?.message || 'Registration failed.'
+            return false
+        } finally {
+            loading.value = false
+        }
+    }
+
     const logout = async () => {
         try { await authService.logout() }
         finally {
@@ -35,5 +61,5 @@ export const useAuthStore = defineStore('auth', () => {
         }
     }
 
-    return { user, token, loading, error, email, password, rememberMe, login, logout }
+    return { user, token, loading, error, email, password, rememberMe, login, logout, name, phone, passwordConfirmation }
 })
