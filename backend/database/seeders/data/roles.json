@@ -1,0 +1,32 @@
+
+[
+    {
+        "name": "Admin",
+        "description": "Full system access",
+        "is_active": true,
+        "permissions": ["*"]
+    },
+    {
+        "name": "Pharmacist",
+        "description": "Manages medicines, inventory, orders and prescriptions",
+        "is_active": true,
+        "permissions": [
+            "Can Access Medicines",
+            "Can Create Medicines",
+            "Can Update Medicines",
+            "Can Access Categories",
+            "Can Manage Inventory",
+            "Can Access Orders",
+            "Can Manage Orders",
+            "Can Access Prescriptions",
+            "Can Approve Prescriptions",
+            "Can Reject Prescriptions"
+        ]
+    },
+    {
+        "name": "Customer",
+        "description": "Customer account",
+        "is_active": true,
+        "permissions": []
+    }
+]

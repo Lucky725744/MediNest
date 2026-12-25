@@ -1,0 +1,83 @@
+
+[
+    {
+        "name": "Can Access Users",
+        "module": "Users"
+    },
+    {
+        "name": "Can Create Users",
+        "module": "Users"
+    },
+    {
+        "name": "Can Update Users",
+        "module": "Users"
+    },
+    {
+        "name": "Can Delete Users",
+        "module": "Users"
+    },
+    {
+        "name": "Can Access Roles",
+        "module": "Roles"
+    },
+    {
+        "name": "Can Create Roles",
+        "module": "Roles"
+    },
+    {
+        "name": "Can Update Roles",
+        "module": "Roles"
+    },
+    {
+        "name": "Can Delete Roles",
+        "module": "Roles"
+    },
+    {
+        "name": "Can Access Permissions",
+        "module": "Roles"
+    },
+    {
+        "name": "Can Access Medicines",
+        "module": "Medicines"
+    },
+    {
+        "name": "Can Create Medicines",
+        "module": "Medicines"
+    },
+    {
+        "name": "Can Update Medicines",
+        "module": "Medicines"
+    },
+    {
+        "name": "Can Delete Medicines",
+        "module": "Medicines"
+    },
+    {
+        "name": "Can Access Categories",
+        "module": "Categories"
+    },
+    {
+        "name": "Can Manage Inventory",
+        "module": "Inventory"
+    },
+    {
+        "name": "Can Access Orders",
+        "module": "Orders"
+    },
+    {
+        "name": "Can Manage Orders",
+        "module": "Orders"
+    },
+    {
+        "name": "Can Access Prescriptions",
+        "module": "Prescriptions"
+    },
+    {
+        "name": "Can Approve Prescriptions",
+        "module": "Prescriptions"
+    },
+    {
+        "name": "Can Reject Prescriptions",
+        "module": "Prescriptions"
+    }
+]
