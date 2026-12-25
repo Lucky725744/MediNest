@@ -1,7 +1,13 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import PrimeVue from 'primevue/config'
-import Aura from '@primeuix/themes/aura'
+import OpenVue from 'openvue/config'
+import Aura from '@openvue/themes/aura'
+
+import InputText from 'openvue/inputtext'
+import Password from 'openvue/password'
+import Checkbox from 'openvue/checkbox'
+import Button from 'openvue/button'
+import Card from 'openvue/card'
 
 import App from './App.vue'
 import './style.css'
@@ -10,10 +16,16 @@ const app = createApp(App)
 
 app.use(createPinia())
 
-app.use(PrimeVue, {
+app.use(OpenVue, {
     theme: {
         preset: Aura
     }
 })
+
+app.component('InputText', InputText)
+app.component('Password', Password)
+app.component('Checkbox', Checkbox)
+app.component('Button', Button)
+app.component('Card', Card)
 
 app.mount('#app')
