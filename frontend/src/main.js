@@ -9,6 +9,16 @@ import Password from 'openvue/password'
 import Checkbox from 'openvue/checkbox'
 import Button from 'openvue/button'
 import Card from 'openvue/card'
+import ToggleSwitch from 'openvue/toggleswitch'
+import Drawer from 'openvue/drawer'
+import DataTable from 'openvue/datatable'
+import Column from 'openvue/column'
+import Toast from 'openvue/toast'
+import ToastService from 'openvue/toastservice'
+
+
+
+
 
 import App from './App.vue'
 import router from './router'
@@ -25,5 +35,11 @@ app.component('Password', Password)
 app.component('Checkbox', Checkbox)
 app.component('Button', Button)
 app.component('Card', Card)
+app.component('ToggleSwitch', ToggleSwitch)
+app.component('Drawer', Drawer)
+app.component('DataTable', DataTable)
+app.component('Column', Column)
+app.use(ToastService)
+app.component('Toast', Toast)
 
 app.mount('#app')
