@@ -1,19 +1,11 @@
 
 <script setup>
-import { ref } from 'vue'
 import { useAuthStore } from '../../stores/authStore'
 
 const authStore = useAuthStore()
-const email = ref('')
-const password = ref('')
-const rememberMe = ref(false)
 
-const handleLogin = async () => {
-    await authStore.login({
-        email: email.value,
-        password: password.value
-    })
-}
+
+
 </script>
 
 <template>
@@ -96,7 +88,7 @@ const handleLogin = async () => {
                         </label>
                         <InputText
                             id="email"
-                            v-model="email"
+                            v-model="authStore.email"
                             type="email"
                             placeholder="name@example.com"
                             fluid
@@ -111,7 +103,7 @@ const handleLogin = async () => {
                             </label>
                         </div>
                         <Password
-                            v-model="password"
+                            v-model="authStore.password"
                             inputId="password"
                             placeholder="Enter your password"
                             :feedback="false"
@@ -124,7 +116,7 @@ const handleLogin = async () => {
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <Checkbox
-                                v-model="rememberMe"
+                                v-model="authStore.rememberMe"
                                 inputId="remember"
                                 binary
                             />
@@ -153,6 +145,7 @@ const handleLogin = async () => {
                         class="w-full"
                         :loading="authStore.loading"
                         :disabled="authStore.loading"
+                        @click="authStore.login"
                     />
 
                 </form>
