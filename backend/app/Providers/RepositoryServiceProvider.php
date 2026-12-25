@@ -7,6 +7,8 @@ use App\Modules\Roles\Repositories\RoleRepository;
 use App\Modules\Roles\Repositories\PermissionRepository;
 use App\Modules\Roles\Repositories\Contracts\RoleRepositoryInterface;
 use App\Modules\Roles\Repositories\Contracts\PermissionRepositoryInterface;
+use App\Modules\Users\Repositories\UserRepository;
+use App\Modules\Users\Repositories\Contracts\UserRepositoryInterface;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -14,5 +16,6 @@ class RepositoryServiceProvider extends ServiceProvider
     {
         $this->app->bind(RoleRepositoryInterface::class, RoleRepository::class);
         $this->app->bind(PermissionRepositoryInterface::class, PermissionRepository::class);
+        $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
     }
 }
