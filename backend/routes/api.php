@@ -1,17 +1,26 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Modules\Auth\Controllers\AuthController;
+use App\Modules\Users\Controllers\UserController;
 use App\Modules\Roles\Controllers\RoleController;
 use App\Modules\Roles\Controllers\PermissionController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
 
-    //Route::middleware('auth:sanctum')->group(function () {
+    Route::prefix('auth')->group(function () {
+        Route::post('register', [AuthController::class, 'register']);
+        Route::post('login', [AuthController::class, 'login']);
 
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::post('logout', [AuthController::class, 'logout']);
+            Route::get('me', [AuthController::class, 'me']);
+        });
+    });
+
+    Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('roles', RoleController::class);
-
         Route::apiResource('permissions', PermissionController::class);
-
-   // });
-
+        Route::apiResource('users', UserController::class);
+    });
 });
