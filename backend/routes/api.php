@@ -25,5 +25,6 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('users', UserController::class);
         Route::apiResource('categories', CategoryController::class);
         Route::post('categories/upload-image', [CategoryController::class, 'uploadImage']);
+        Route::apiResource('medicines', MedicineController::class);
     });
 });
