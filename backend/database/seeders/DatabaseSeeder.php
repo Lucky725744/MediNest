@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
              UsersSeeder::class,
              CategorySeeder::class,
+             MedicineSeeder::class
         ]);
 
     }
