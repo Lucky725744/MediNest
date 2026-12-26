@@ -8,6 +8,7 @@ use App\Modules\Categories\Controllers\CategoryController;
 use App\Modules\Medicines\Controllers\MedicineController;
 use App\Modules\Inventory\Controllers\MedicineBatchController;
 use App\Modules\Inventory\Controllers\StockMovementController;
+use App\Modules\Orders\Controllers\OrderController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,8 @@ Route::prefix('v1')->group(function () {
         Route::post('categories/upload-image', [CategoryController::class, 'uploadImage']);
         Route::apiResource('medicines', MedicineController::class);
         Route::apiResource('medicine-batches', MedicineBatchController::class);
+        Route::apiResource('orders', OrderController::class)->only(['index', 'show']);
+        Route::patch('orders/{id}/status', [OrderController::class, 'updateStatus']);
         
         Route::prefix('stock-movements')->group(function () {
             Route::get('/', [StockMovementController::class, 'index']);
