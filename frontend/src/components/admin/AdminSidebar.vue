@@ -22,7 +22,8 @@ const groups = [
             { label: 'Roles & Permissions', icon: 'pi pi-shield', to: '/admin/roles' },
             { label: 'Categories', icon: 'pi pi-th-large', to: '/admin/categories' },
             { label: 'Medicines', icon: 'pi pi-box', to: '/admin/medicines' },
-            { label: 'Inventory', icon: 'pi pi-warehouse', to: '/admin/inventory' },
+            { label: 'Medicine Batches', icon: 'pi pi-box', to: '/admin/inventory/medicine-batches' },
+            { label: 'Stock Movements', icon: 'pi pi-history', to: '/admin/inventory/stock-movements' },
             { label: 'Orders', icon: 'pi pi-shopping-cart', to: '/admin/orders' },
             { label: 'Payments', icon: 'pi pi-wallet', to: '/admin/payments' },
             { label: 'Prescriptions', icon: 'pi pi-file', to: '/admin/prescriptions' }

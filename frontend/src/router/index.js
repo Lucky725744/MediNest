@@ -9,6 +9,7 @@ import Roles from '../pages/admin/roles/Roles.vue'
 import Permissions from '../pages/admin/permissions/Permissions.vue'
 import Categories from '../pages/admin/categories/Categories.vue'
 import Medicines from '../pages/admin/medicines/Medicines.vue'
+import MedicineBatches from '../pages/admin/inventory/MedicineBatches.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -25,7 +26,8 @@ const router = createRouter({
                 { path: 'roles', component: Roles, meta: { title: 'Roles & Permissions' } },
                 { path: 'permissions', component: Permissions, meta: { title: 'Permissions' } },
                 { path: 'categories', component: Categories, meta: { title: 'admin-categories' } },
-                { path: 'medicines', component: Medicines, meta: { title: 'admin-medicines' } }
+                { path: 'medicines', component: Medicines, meta: { title: 'admin-medicines' } },
+                { path: 'inventory/medicine-batches', component: MedicineBatches, meta: { title: 'medicine-batches' } }
             ]
         },
         { path: '/', redirect: '/admin/dashboard' }
