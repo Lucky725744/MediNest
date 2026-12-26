@@ -1,6 +1,6 @@
 
 <script setup>
-import { reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import AppFormStepper from '../../components/common/AppFormStepper.vue'
 import AppFormField from '../../components/common/AppFormField.vue'
 import AppSectionCard from '../../components/common/AppSectionCard.vue'
@@ -45,6 +45,10 @@ const next = () => {
 const back = () => {
     if (step.value > 1) step.value--
 }
+
+const selectedRole = computed(() =>
+    props.roleOptions.find(role => role.id === form.role_id)?.name || '-'
+)
 
 const submit = () => emit('submit', { ...form })
 </script>
@@ -102,7 +106,7 @@ const submit = () => emit('submit', { ...form })
                 <p><b>Name:</b> {{ form.name }}</p>
                 <p><b>Email:</b> {{ form.email }}</p>
                 <p><b>Phone:</b> {{ form.phone || '-' }}</p>
-                <p><b>Role ID:</b> {{ form.role_id || '-' }}</p>
+                <p><b>Role:</b> {{ selectedRole || '-' }}</p>
                 <p><b>Status:</b> {{ form.is_active ? 'Active' : 'Inactive' }}</p>
             </div>
         </AppSectionCard>

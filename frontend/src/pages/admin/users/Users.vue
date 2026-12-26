@@ -3,6 +3,7 @@
 import { ref, onMounted } from 'vue'
 import { useUserStore } from '../../../stores/userStore'
 import useAppToast from '../../../composables/useAppToast'
+import { useRoleStore } from '../../../stores/roleStore'
 
 import UserFilters from '../../../components/users/UserFilters.vue'
 import UserList from '../../../components/users/UserList.vue'
@@ -16,6 +17,7 @@ import AppConfirmDialog from '../../../components/common/AppConfirmDialog.vue'
 import AppEmptyState from '../../../components/common/AppEmptyState.vue'
 
 const store = useUserStore()
+const roleStore = useRoleStore()
 const toast = useAppToast()
 
 const formVisible = ref(false)
@@ -84,8 +86,12 @@ const searchUsers = () => {
 const resetFilters = () => {
     store.fetchUsers()
 }
-
-onMounted(store.fetchUsers)
+onMounted(async () => {
+    await Promise.all([
+        store.fetchUsers(),
+        roleStore.fetchRoles()
+    ])
+})
 </script>
 
 <template>
@@ -133,7 +139,7 @@ onMounted(store.fetchUsers)
                 ref="userForm"
                 :user="editingUser"
                 :loading="store.saving"
-                :role-options="store.roleOptions"
+                :role-options="roleStore.roles"
                 @submit="saveUser"
             />
         </AppFormDrawer>
