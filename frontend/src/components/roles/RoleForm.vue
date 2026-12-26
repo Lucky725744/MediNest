@@ -49,6 +49,7 @@ defineExpose({ submit })
                 <AppFormField label="Description">
                     <Textarea v-model="form.description" rows="3" class="w-full" />
                 </AppFormField>
+               
 
                 <AppFormField label="Permissions">
                     <MultiSelect
@@ -58,6 +59,8 @@ defineExpose({ submit })
                         option-value="id"
                         placeholder="Select permissions"
                         display="chip"
+                        :max-selected-labels="2"
+                        selected-items-label="{0} more selected"
                         class="w-full"
                     />
                 </AppFormField>

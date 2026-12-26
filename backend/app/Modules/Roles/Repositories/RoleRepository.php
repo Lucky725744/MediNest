@@ -11,12 +11,16 @@ class RoleRepository implements RoleRepositoryInterface
 {
     public function paginate(int $perPage = 15): LengthAwarePaginator
     {
-        return Role::with('permissions')->paginate($perPage);
+        return Role::with('permissions')
+            ->latest()
+            ->paginate($perPage);
     }
 
     public function all(): Collection
     {
-        return Role::with('permissions')->get();
+        return Role::with('permissions')
+            ->latest()
+            ->get();
     }
 
     public function findById(int $id): ?Role
@@ -26,7 +30,9 @@ class RoleRepository implements RoleRepositoryInterface
 
     public function create(array $data): Role
     {
-        return Role::create($data);
+        $role = Role::create($data);
+
+        return $role->load('permissions');
     }
 
     public function update(int $id, array $data): Role
@@ -35,13 +41,13 @@ class RoleRepository implements RoleRepositoryInterface
 
         $role->update($data);
 
-        return $role;
+        return $role->load('permissions');
     }
 
     public function delete(int $id): bool
     {
         $role = Role::findOrFail($id);
 
-        return $role->delete();
+        return (bool) $role->delete();
     }
 }

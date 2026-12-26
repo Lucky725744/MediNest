@@ -9,6 +9,8 @@ import RoleForm from '../../../components/roles/RoleForm.vue'
 import RoleDetails from '../../../components/roles/RoleDetails.vue'
 import AppPageHeader from '../../../components/common/AppPageHeader.vue'
 import AppConfirmDialog from '../../../components/common/AppConfirmDialog.vue'
+import AppFormDrawer from '../../../components/common/AppFormDrawer.vue'
+import AppDetailsDrawer from '../../../components/common/AppDetailsDrawer.vue'
 
 const store = useRoleStore()
 const permissionStore = usePermissionStore()
@@ -84,7 +86,6 @@ onMounted(async () => {
             action-label="Add Role"
             @action="openCreate"
         />
-        {{ store }}
 
         <RoleList
             :roles="store.roles"
@@ -97,12 +98,11 @@ onMounted(async () => {
             @edit="openEdit"
             @delete="role => { deletingRole = role; confirmVisible = true }"
         />
+      
 
-        <AppFormDialog
+        <AppFormDrawer
             v-model="formVisible"
             :title="editingRole ? 'Edit Role' : 'Create Role'"
-            :loading="store.saving"
-            @submit="roleForm?.submit()"
         >
             <RoleForm
                 ref="roleForm"
@@ -111,15 +111,16 @@ onMounted(async () => {
                 :loading="store.saving"
                 @submit="saveRole"
             />
-        </AppFormDialog>
+        </AppFormDrawer>
 
-        <AppDetailsDialog
+
+        <AppDetailsDrawer
             v-model="detailsVisible"
-            title="Role Details"
-            @edit="openEdit(store.selectedRole)"
+            title="User Details"
+            @edit="openEdit(store.selectedUser)"
         >
             <RoleDetails :role="store.selectedRole" />
-        </AppDetailsDialog>
+        </AppDetailsDrawer>
 
         <AppConfirmDialog
             v-model="confirmVisible"

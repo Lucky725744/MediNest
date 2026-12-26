@@ -8,6 +8,7 @@ use App\Modules\Roles\Requests\StorePermissionRequest;
 use App\Modules\Roles\Requests\UpdatePermissionRequest;
 use App\Modules\Roles\Resources\PermissionResource;
 use App\Modules\Roles\Services\PermissionService;
+use Illuminate\Http\Request;
 
 class PermissionController extends Controller
 {
@@ -15,14 +16,26 @@ class PermissionController extends Controller
         protected PermissionService $permissionService
     ) {}
 
-    public function index()
+    public function index(Request $request)
     {
-        $permissions = $this->permissionService->getAllPermissions();
+        $perPage = min(max((int) $request->query('per_page', 15), 1), 100);
 
-        return ApiResponse::success(
-            PermissionResource::collection($permissions)->resolve(),
-            'Permissions fetched successfully'
-        );
+        $permissions = $this->permissionService->getAllPermissions($perPage);
+
+        return ApiResponse::success([
+            'items' => PermissionResource::collection(
+                $permissions->getCollection()
+            )->resolve(),
+
+            'pagination' => [
+                'current_page' => $permissions->currentPage(),
+                'per_page' => $permissions->perPage(),
+                'total' => $permissions->total(),
+                'last_page' => $permissions->lastPage(),
+                'from' => $permissions->firstItem(),
+                'to' => $permissions->lastItem(),
+            ],
+        ], 'Permissions fetched successfully');
     }
 
     public function store(StorePermissionRequest $request)

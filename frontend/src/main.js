@@ -17,6 +17,9 @@ import Toast from 'openvue/toast'
 import ToastService from 'openvue/toastservice'
 import Select from 'openvue/select'
 import Menu from 'openvue/menu'
+import MultiSelect from 'openvue/multiselect'
+import Textarea from 'openvue/textarea'
+
 
 
 
@@ -45,6 +48,8 @@ app.use(ToastService)
 app.component('Toast', Toast)
 app.component('Select', Select)
 app.component('Menu', Menu)
+app.component('MultiSelect', MultiSelect)
+app.component('Textarea', Textarea)
 
 
 app.mount('#app')
