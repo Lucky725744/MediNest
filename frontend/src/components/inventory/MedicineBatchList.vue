@@ -7,9 +7,9 @@ import AppActionMenu from '../../components/common/AppActionMenu.vue'
 defineProps({
     batches: { type: Array, default: () => [] },
     loading: Boolean,
-    totalRecords: { type: Number, default: 0 },
-    first: { type: Number, default: 0 },
-    rows: { type: Number, default: 15 }
+    totalRecords: Number,
+    first: Number,
+    rows: Number
 })
 const emit = defineEmits(['view', 'edit', 'delete', 'page'])
 const columns = [
@@ -24,21 +24,18 @@ const columns = [
 </script>
 
 <template>
-    <AppDataTable :value="batches" :columns="columns" :loading="loading" :totalRecords="totalRecords" :first="first" :rows="rows" @page="emit('page', $event)">
-        <template #body="{ data, field }">
-            <span v-if="field === 'medicine'">{{ data.medicine?.name || '-' }}</span>
-            <span v-else-if="field === 'purchase_price' || field === 'selling_price'">₹{{ data[field] }}</span>
-            <Tag v-else-if="field === 'is_active'" :value="data.is_active ? 'Active' : 'Inactive'" :severity="data.is_active ? 'success' : 'secondary'" />
-            <span v-else>{{ data[field] ?? '-' }}</span>
+    <AppDataTable :value="batches" :columns="columns" :loading="loading" :total-records="totalRecords" :first="first" :rows="rows" empty-message="No medicine batches found." @page="emit('page', $event)">
+        <template #medicine="{ data }">{{ data.medicine?.name || '-' }}</template>
+        <template #purchase_price="{ data }">₹{{ data.purchase_price }}</template>
+        <template #selling_price="{ data }">₹{{ data.selling_price }}</template>
+        <template #quantity="{ data }">
+            <span :class="data.quantity > 0 ? 'text-emerald-600' : 'text-red-500'">{{ data.quantity }}</span>
+        </template>
+        <template #is_active="{ data }">
+            <AppStatusBadge :status="data.is_active" />
         </template>
         <template #actions="{ data }">
-            <AppActionMenu
-                :items="[
-                    { label: 'View', icon: 'pi pi-eye', command: () => emit('view', data) },
-                    { label: 'Edit', icon: 'pi pi-pencil', command: () => emit('edit', data) },
-                    { label: 'Delete', icon: 'pi pi-trash', command: () => emit('delete', data) }
-                ]"
-            />
+            <AppActionMenu @select="action => emit(action, data)" />
         </template>
     </AppDataTable>
 </template>
