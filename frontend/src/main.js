@@ -20,10 +20,8 @@ import Menu from 'openvue/menu'
 import MultiSelect from 'openvue/multiselect'
 import Textarea from 'openvue/textarea'
 import FileUpload from 'openvue/fileupload'
-
-
-
-
+import AutoComplete from 'openvue/autocomplete';
+import FloatLabel from 'openvue/floatlabel';
 
 
 import App from './App.vue'
@@ -52,6 +50,8 @@ app.component('Menu', Menu)
 app.component('MultiSelect', MultiSelect)
 app.component('Textarea', Textarea)
 app.component('FileUpload', FileUpload)
+app.component('AutoComplete', AutoComplete)
+app.component('FloatLabel', FloatLabel)
 
 
 app.mount('#app')

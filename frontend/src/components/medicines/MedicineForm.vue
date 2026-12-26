@@ -1,8 +1,9 @@
 
 <script setup>
-import { reactive, watch, computed } from 'vue'
+import { reactive, watch, computed ,ref} from 'vue'
 import AppImageUpload from '../../components/common/AppImageUpload.vue'
 import medicineService from '../../services/medicineService'
+import categoryService from '../../services/categoryService'
 
 const props = defineProps({
     medicine: { type: Object, default: null },
@@ -16,6 +17,13 @@ const form = reactive({
     strength: '', mrp: 0, selling_price: 0, prescription_required: false,
     image: '', is_active: true, sort_order: 0
 })
+
+const selectedCategory = ref(null)
+const filteredCategories = ref([])
+const searchCategories = async event => {
+    const { data } = await categoryService.searchCategories(event.query)
+    filteredCategories.value = data.data.items || []
+}
 
 watch(() => props.medicine, medicine => {
     Object.assign(form, {
@@ -35,6 +43,7 @@ watch(() => props.medicine, medicine => {
         is_active: medicine?.is_active ?? true,
         sort_order: medicine?.sort_order ?? 0
     })
+    selectedCategory.value = medicine?.category || null
 }, { immediate: true })
 
 const uploadMedicineImage = async file => {
@@ -51,7 +60,7 @@ defineExpose({ submit })
     <form @submit.prevent="submit" class="space-y-5">
         <div>
             <label class="mb-2 block text-sm font-medium">Category</label>
-            <Select v-model="form.category_id" :options="categories" option-label="name" option-value="id" placeholder="Select category" class="w-full" />
+            <AutoComplete v-model="selectedCategory" :suggestions="filteredCategories" option-label="name" placeholder="Search category" class="w-full" @complete="searchCategories" @item-select="form.category_id = $event.value.id" @clear="form.category_id = null" />
         </div>
         <div>
             <label class="mb-2 block text-sm font-medium">Medicine Name</label>
@@ -112,3 +121,11 @@ defineExpose({ submit })
         </div>
     </form>
 </template>
+<style scoped>
+:deep(.p-autocomplete) {
+    width: 100%;
+}
+:deep(.p-autocomplete-input) {
+    width: 100%;
+}
+</style>

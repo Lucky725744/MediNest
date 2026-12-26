@@ -69,7 +69,7 @@ const handlePage = event => {
 
 onMounted(() => {
     store.fetchMedicines()
-    categoryStore.fetchCategories()
+    //categoryStore.fetchCategories()
 })
 </script>
 
