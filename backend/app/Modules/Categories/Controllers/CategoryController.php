@@ -17,7 +17,8 @@ class CategoryController extends Controller
     public function index(Request $request)
     {
         $categories = $this->categoryService->getAllCategories(
-            min(max((int) $request->query('per_page', 15), 1), 100)
+            min(max((int) $request->query('per_page', 15), 1), 100),
+            $request->only(['search', 'is_active'])
         );
 
         return ApiResponse::success([

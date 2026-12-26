@@ -9,12 +9,17 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class CategoryRepository implements CategoryRepositoryInterface
 {
-    public function paginate(int $perPage = 15): LengthAwarePaginator
+
+    public function paginate(int $perPage = 15, array $filters = []): LengthAwarePaginator
     {
-        return Category::with('parent', 'children')
+        return Category::with('parent')
+            ->when($filters['search'] ?? null, fn($q, $search) => $q->where('name', 'like', "%{$search}%"))
+            ->when(isset($filters['is_active']), fn($q) => $q->where('is_active', $filters['is_active']))
+            ->orderBy('sort_order')
             ->latest()
             ->paginate($perPage);
     }
+
 
     public function all(): Collection
     {
@@ -41,6 +46,10 @@ class CategoryRepository implements CategoryRepositoryInterface
 
     public function delete(int $id): bool
     {
-        return (bool) Category::findOrFail($id)->delete();
+        $category = Category::findOrFail($id);
+        if ($category->children()->exists()) {
+            throw new \Exception('Cannot delete category with subcategories.');
+        }
+        return (bool) $category->delete();
     }
 }

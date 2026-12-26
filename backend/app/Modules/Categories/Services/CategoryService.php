@@ -12,9 +12,9 @@ class CategoryService
         protected CategoryRepositoryInterface $categoryRepository
     ) {}
 
-    public function getAllCategories(int $perPage = 15): LengthAwarePaginator
+    public function getAllCategories(int $perPage = 15, array $filters = []): LengthAwarePaginator
     {
-        return $this->categoryRepository->paginate($perPage);
+        return $this->categoryRepository->paginate($perPage, $filters);
     }
 
     public function getCategoryById(int $id): ?Category
