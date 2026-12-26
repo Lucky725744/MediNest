@@ -1,11 +1,11 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useMedicineBatchStore } from '../../../stores/medicineBatchStore'
-import MedicineBatchFilters from '../../../components/inventory/MedicineBatchFilters.vue'
-import MedicineBatchList from '../../../components/inventory/MedicineBatchList.vue'
-import MedicineBatchForm from '../../../components/inventory/MedicineBatchForm.vue'
-import MedicineBatchDetails from '../../../components/inventory/MedicineBatchDetails.vue'
+import { useMedicineBatchStore } from '../../../stores/medicineBatchStore.js'
+import MedicineBatchFilters from '../../../components/medicinebatch/MedicineBatchFilters.vue'
+import MedicineBatchList from '../../../components/medicinebatch/MedicineBatchList.vue'
+import MedicineBatchForm from '../../../components/medicinebatch/MedicineBatchForm.vue'
+import MedicineBatchDetails from '../../../components/medicinebatch/MedicineBatchDetails.vue'
 
 import AppPageHeader from '../../../components/common/AppPageHeader.vue'
 import AppFormDrawer from '../../../components/common/AppFormDrawer.vue'
