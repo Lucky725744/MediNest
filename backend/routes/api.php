@@ -4,6 +4,7 @@ use App\Modules\Auth\Controllers\AuthController;
 use App\Modules\Users\Controllers\UserController;
 use App\Modules\Roles\Controllers\RoleController;
 use App\Modules\Roles\Controllers\PermissionController;
+use App\Modules\Categories\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -22,5 +23,6 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('roles', RoleController::class);
         Route::apiResource('permissions', PermissionController::class);
         Route::apiResource('users', UserController::class);
+        Route::apiResource('categories', CategoryController::class);
     });
 });
