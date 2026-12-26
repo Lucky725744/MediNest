@@ -57,4 +57,13 @@ class OrderRepository implements OrderRepositoryInterface
         }
         return (bool) $order->delete();
     }
+
+    public function updateStatus(int $id, OrderStatus $status): Order
+    {
+        $order = Order::findOrFail($id);
+        $order->status = $status;
+        $order->save();
+
+        return $order->load(['user', 'items.medicine']);
+    }
 }

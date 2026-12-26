@@ -15,7 +15,8 @@ class StoreOrderRequest extends FormRequest
     {
         return [
             'items' => ['required', 'array', 'min:1'],
-            'items.*.medicine_id' => ['required', 'exists:medicines,id'],
+            'user_id' => ['required', 'exists:users,id'],
+            'items.*.medicine_id' => ['required', 'exists:medicines,id', 'distinct'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'shipping_name' => ['required', 'string', 'max:255'],
             'shipping_phone' => ['required', 'string', 'max:20'],
