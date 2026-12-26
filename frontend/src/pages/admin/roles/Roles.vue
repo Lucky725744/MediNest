@@ -84,6 +84,7 @@ onMounted(async () => {
             action-label="Add Role"
             @action="openCreate"
         />
+        {{ store }}
 
         <RoleList
             :roles="store.roles"

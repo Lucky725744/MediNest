@@ -4,18 +4,24 @@ namespace App\Modules\Roles\Repositories;
 
 use App\Modules\Roles\Models\Role;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use App\Modules\Roles\Repositories\Contracts\RoleRepositoryInterface;
 
 class RoleRepository implements RoleRepositoryInterface
 {
+    public function paginate(int $perPage = 15): LengthAwarePaginator
+    {
+        return Role::with('permissions')->paginate($perPage);
+    }
+
     public function all(): Collection
     {
-        return Role::latest()->get();
+        return Role::with('permissions')->get();
     }
 
     public function findById(int $id): ?Role
     {
-        return Role::find($id);
+        return Role::with('permissions')->find($id);
     }
 
     public function create(array $data): Role

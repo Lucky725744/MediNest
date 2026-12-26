@@ -32,6 +32,7 @@ export const useRoleStore = defineStore('roles', () => {
                 per_page: pagination.per_page,
                 ...filters
             })
+            console.log('Fetched roles:', data.data)
 
             const result = data.data
             roles.value = result.items || []
