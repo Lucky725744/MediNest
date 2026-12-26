@@ -5,7 +5,7 @@ defineProps({
     columns: { type: Array, default: () => [] },
     loading: Boolean,
     totalRecords: { type: Number, default: 0 },
-    rows: { type: Number, default: 15 },
+    rows: { type: Number, default: 10 },
     first: { type: Number, default: 0 },
     emptyMessage: { type: String, default: 'No records found.' }
 })
@@ -23,7 +23,7 @@ const emit = defineEmits(['page', 'sort'])
             :first="first"
             :rows="rows"
             :totalRecords="totalRecords"
-            :rowsPerPageOptions="[10, 15, 25, 50]"
+            :rowsPerPageOptions="[5,10, 15, 25, 50]"
             dataKey="id"
             responsiveLayout="scroll"
             @page="emit('page', $event)"

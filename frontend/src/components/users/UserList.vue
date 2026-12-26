@@ -43,7 +43,7 @@ const columns = [
         </template>
 
         <template #roles="{ data }">
-            <span>{{ data.roles?.map(role => role.name).join(', ') || 'No role' }}</span>
+            <span>{{ data.roles?.map(role => role.name).join(', ') || '-' }}</span>
         </template>
 
         <template #is_active="{ data }">

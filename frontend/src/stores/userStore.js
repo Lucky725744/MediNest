@@ -41,12 +41,8 @@ export const useUserStore = defineStore('users', () => {
 
             const result = data.data
             users.value = result.items || []
-            totalRecords.value = result.total || 0
-            Object.assign(pagination, {
-                current_page: result.current_page,
-                per_page: result.per_page,
-                last_page: result.last_page
-            })
+            totalRecords.value = result.pagination.total || 0
+            Object.assign(pagination, result.pagination)
         } finally {
             loading.value = false
         }
