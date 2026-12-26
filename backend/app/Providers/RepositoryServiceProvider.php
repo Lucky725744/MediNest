@@ -13,6 +13,10 @@ use App\Modules\Categories\Repositories\CategoryRepository;
 use App\Modules\Categories\Repositories\Contracts\CategoryRepositoryInterface;
 use App\Modules\Medicines\Repositories\MedicineRepository;
 use App\Modules\Medicines\Repositories\Contracts\MedicineRepositoryInterface;
+use App\Modules\Inventory\Repositories\MedicineBatchRepository;
+use App\Modules\Inventory\Repositories\Contracts\MedicineBatchRepositoryInterface;
+use App\Modules\Inventory\Repositories\StockMovementRepository;
+use App\Modules\Inventory\Repositories\Contracts\StockMovementRepositoryInterface;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -23,5 +27,7 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
         $this->app->bind(CategoryRepositoryInterface::class, CategoryRepository::class);
         $this->app->bind(MedicineRepositoryInterface::class, MedicineRepository::class);
+        $this->app->bind(MedicineBatchRepositoryInterface::class, MedicineBatchRepository::class);
+        $this->app->bind(StockMovementRepositoryInterface::class, StockMovementRepository::class);
     }
 }

@@ -6,6 +6,8 @@ use App\Modules\Roles\Controllers\RoleController;
 use App\Modules\Roles\Controllers\PermissionController;
 use App\Modules\Categories\Controllers\CategoryController;
 use App\Modules\Medicines\Controllers\MedicineController;
+use App\Modules\Inventory\Controllers\MedicineBatchController;
+use App\Modules\Inventory\Controllers\StockMovementController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -28,5 +30,14 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('categories', CategoryController::class);
         Route::post('categories/upload-image', [CategoryController::class, 'uploadImage']);
         Route::apiResource('medicines', MedicineController::class);
+        Route::apiResource('medicine-batches', MedicineBatchController::class);
+        
+        Route::prefix('stock-movements')->group(function () {
+            Route::get('/', [StockMovementController::class, 'index']);
+            Route::get('/{id}', [StockMovementController::class, 'show']);
+            Route::post('/stock-in', [StockMovementController::class, 'stockIn']);
+            Route::post('/stock-out', [StockMovementController::class, 'stockOut']);
+            Route::post('/adjust', [StockMovementController::class, 'adjust']);
+        });
     });
 });

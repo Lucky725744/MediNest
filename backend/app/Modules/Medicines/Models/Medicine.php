@@ -3,6 +3,7 @@ namespace App\Modules\Medicines\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Categories\Models\Category;
+use App\Modules\Inventory\Models\MedicineBatch;
 
 class Medicine extends Model
 {
@@ -24,5 +25,10 @@ class Medicine extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function batches()
+    {
+        return $this->hasMany(MedicineBatch::class);
     }
 }
