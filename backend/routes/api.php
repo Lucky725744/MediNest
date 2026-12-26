@@ -5,6 +5,8 @@ use App\Modules\Users\Controllers\UserController;
 use App\Modules\Roles\Controllers\RoleController;
 use App\Modules\Roles\Controllers\PermissionController;
 use App\Modules\Categories\Controllers\CategoryController;
+use App\Modules\Medicines\Controllers\MedicineController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -25,5 +27,6 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('users', UserController::class);
         Route::apiResource('categories', CategoryController::class);
         Route::post('categories/upload-image', [CategoryController::class, 'uploadImage']);
+        Route::apiResource('medicines', MedicineController::class);
     });
 });

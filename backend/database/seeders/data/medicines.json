@@ -1,0 +1,73 @@
+
+[
+  {
+    "name": "Paracetamol 500mg",
+    "generic_name": "Paracetamol",
+    "brand_name": "Generic",
+    "manufacturer": "Demo Pharmaceuticals",
+    "description": "Sample paracetamol medicine.",
+    "composition": "Paracetamol 500mg",
+    "dosage_form": "Tablet",
+    "strength": "500mg",
+    "mrp": 30,
+    "selling_price": 25,
+    "prescription_required": false,
+    "sort_order": 1
+  },
+  {
+    "name": "Cetirizine 10mg",
+    "generic_name": "Cetirizine",
+    "brand_name": "Generic",
+    "manufacturer": "Demo Pharmaceuticals",
+    "description": "Sample cetirizine medicine.",
+    "composition": "Cetirizine 10mg",
+    "dosage_form": "Tablet",
+    "strength": "10mg",
+    "mrp": 20,
+    "selling_price": 18,
+    "prescription_required": false,
+    "sort_order": 2
+  },
+  {
+    "name": "Amoxicillin 500mg",
+    "generic_name": "Amoxicillin",
+    "brand_name": "Generic",
+    "manufacturer": "Demo Pharmaceuticals",
+    "description": "Sample antibiotic product.",
+    "composition": "Amoxicillin 500mg",
+    "dosage_form": "Capsule",
+    "strength": "500mg",
+    "mrp": 120,
+    "selling_price": 100,
+    "prescription_required": true,
+    "sort_order": 3
+  },
+  {
+    "name": "Vitamin C 500mg",
+    "generic_name": "Ascorbic Acid",
+    "brand_name": "Generic",
+    "manufacturer": "Demo Healthcare",
+    "description": "Sample vitamin supplement.",
+    "composition": "Vitamin C 500mg",
+    "dosage_form": "Tablet",
+    "strength": "500mg",
+    "mrp": 150,
+    "selling_price": 130,
+    "prescription_required": false,
+    "sort_order": 4
+  },
+  {
+    "name": "ORS Powder",
+    "generic_name": "Oral Rehydration Salts",
+    "brand_name": "Generic",
+    "manufacturer": "Demo Healthcare",
+    "description": "Sample oral rehydration product.",
+    "composition": "Oral Rehydration Salts",
+    "dosage_form": "Powder",
+    "strength": "Standard sachet",
+    "mrp": 25,
+    "selling_price": 20,
+    "prescription_required": false,
+    "sort_order": 5
+  }
+]
