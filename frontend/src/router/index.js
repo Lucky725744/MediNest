@@ -5,7 +5,8 @@ import Register from '../pages/auth/Register.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import Dashboard from '../pages/admin/Dashboard.vue'
 import Users from '../pages/admin/users/Users.vue'
-
+import Roles from '../pages/admin/roles/Roles.vue'
+import Permissions from '../pages/admin/permissions/Permissions.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -17,8 +18,10 @@ const router = createRouter({
             component: AdminLayout,
             children: [
                 { path: '', redirect: '/admin/dashboard' },
-                { path: 'dashboard', component: Dashboard },
-                { path: 'users', component: Users }
+                { path: 'dashboard', component: Dashboard, meta: { title: 'Dashboard' } },
+                { path: 'users', component: Users, meta: { title: 'Users' } },
+                { path: 'roles', component: Roles, meta: { title: 'Roles & Permissions' } },
+                { path: 'permissions', component: Permissions, meta: { title: 'Permissions' } }
             ]
         },
         { path: '/', redirect: '/admin/dashboard' }
