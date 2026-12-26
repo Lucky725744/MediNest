@@ -16,6 +16,7 @@ import Column from 'openvue/column'
 import Toast from 'openvue/toast'
 import ToastService from 'openvue/toastservice'
 import Select from 'openvue/select'
+import Menu from 'openvue/menu'
 
 
 
@@ -43,6 +44,7 @@ app.component('Column', Column)
 app.use(ToastService)
 app.component('Toast', Toast)
 app.component('Select', Select)
+app.component('Menu', Menu)
 
 
 app.mount('#app')
