@@ -7,6 +7,7 @@ import Dashboard from '../pages/admin/Dashboard.vue'
 import Users from '../pages/admin/users/Users.vue'
 import Roles from '../pages/admin/roles/Roles.vue'
 import Permissions from '../pages/admin/permissions/Permissions.vue'
+import Categories from '../pages/admin/categories/Categories.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -21,7 +22,8 @@ const router = createRouter({
                 { path: 'dashboard', component: Dashboard, meta: { title: 'Dashboard' } },
                 { path: 'users', component: Users, meta: { title: 'Users' } },
                 { path: 'roles', component: Roles, meta: { title: 'Roles & Permissions' } },
-                { path: 'permissions', component: Permissions, meta: { title: 'Permissions' } }
+                { path: 'permissions', component: Permissions, meta: { title: 'Permissions' } },
+                { path: 'categories', component: Categories, meta: { title: 'admin-categories' } }
             ]
         },
         { path: '/', redirect: '/admin/dashboard' }
