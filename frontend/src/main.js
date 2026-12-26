@@ -19,6 +19,7 @@ import Select from 'openvue/select'
 import Menu from 'openvue/menu'
 import MultiSelect from 'openvue/multiselect'
 import Textarea from 'openvue/textarea'
+import FileUpload from 'openvue/fileupload'
 
 
 
@@ -50,6 +51,7 @@ app.component('Select', Select)
 app.component('Menu', Menu)
 app.component('MultiSelect', MultiSelect)
 app.component('Textarea', Textarea)
+app.component('FileUpload', FileUpload)
 
 
 app.mount('#app')

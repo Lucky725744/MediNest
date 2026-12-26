@@ -74,4 +74,13 @@ class CategoryController extends Controller
 
         return ApiResponse::success(null, 'Category deleted successfully');
     }
+
+
+    public function uploadImage(Request $request)
+    {
+        $request->validate(['image' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048']);
+        $path = $request->file('image')->store('categories', 'public');
+        return ApiResponse::success(['image' => $path], 'Image uploaded successfully.');
+    }
+
 }

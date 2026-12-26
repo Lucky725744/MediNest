@@ -1,6 +1,8 @@
 
 <script setup>
 import { reactive, watch, computed } from 'vue'
+import AppImageUpload from '../../components/common/AppImageUpload.vue'
+import categoryService from '../../services/categoryService'
 
 const props = defineProps({
     category: { type: Object, default: null },
@@ -33,6 +35,14 @@ watch(() => props.category, category => {
         sort_order: category?.sort_order ?? 0
     })
 }, { immediate: true })
+
+
+const uploadCategoryImage = async file => {
+    const payload = new FormData()
+    payload.append('image', file)
+    const { data } = await categoryService.uploadImage(payload)
+    return data.data.image
+}
 
 const submit = () => emit('submit', { ...form })
 
@@ -69,10 +79,7 @@ defineExpose({ submit })
             />
         </div>
 
-        <div>
-            <label class="mb-2 block text-sm font-medium">Image Path</label>
-            <InputText v-model="form.image" class="w-full" placeholder="Enter image path" />
-        </div>
+        <AppImageUpload v-model="form.image" label="Category Image" :upload-file="uploadCategoryImage" />
 
         <div>
             <label class="mb-2 block text-sm font-medium">Sort Order</label>

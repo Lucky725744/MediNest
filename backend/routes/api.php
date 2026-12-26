@@ -24,5 +24,6 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('permissions', PermissionController::class);
         Route::apiResource('users', UserController::class);
         Route::apiResource('categories', CategoryController::class);
+        Route::post('categories/upload-image', [CategoryController::class, 'uploadImage']);
     });
 });
