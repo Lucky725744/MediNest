@@ -1,0 +1,26 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@openvue/themes": "^1.2.0",
+    "axios": "^1.23.0",
+    "openvue": "^1.2.0",
+    "pinia": "^4.1.1",
+    "primeicons": "^8.1.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  }
+}

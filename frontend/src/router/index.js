@@ -1,0 +1,31 @@
+
+import { createRouter, createWebHistory } from 'vue-router'
+import Login from '../pages/auth/Login.vue'
+import Register from '../pages/auth/Register.vue'
+import AdminLayout from '../layouts/AdminLayout.vue'
+import Dashboard from '../pages/admin/Dashboard.vue'
+import Users from '../pages/admin/users/Users.vue'
+import Roles from '../pages/admin/roles/Roles.vue'
+import Permissions from '../pages/admin/permissions/Permissions.vue'
+
+const router = createRouter({
+    history: createWebHistory(),
+    routes: [
+        { path: '/login', component: Login },
+        { path: '/register', component: Register },
+        {
+            path: '/admin',
+            component: AdminLayout,
+            children: [
+                { path: '', redirect: '/admin/dashboard' },
+                { path: 'dashboard', component: Dashboard, meta: { title: 'Dashboard' } },
+                { path: 'users', component: Users, meta: { title: 'Users' } },
+                { path: 'roles', component: Roles, meta: { title: 'Roles & Permissions' } },
+                { path: 'permissions', component: Permissions, meta: { title: 'Permissions' } }
+            ]
+        },
+        { path: '/', redirect: '/admin/dashboard' }
+    ]
+})
+
+export default router

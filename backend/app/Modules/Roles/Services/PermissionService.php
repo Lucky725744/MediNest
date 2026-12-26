@@ -4,6 +4,7 @@ namespace App\Modules\Roles\Services;
 
 use App\Modules\Roles\Models\Permission;
 use App\Modules\Roles\Repositories\Contracts\PermissionRepositoryInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class PermissionService
 {
@@ -11,9 +12,9 @@ class PermissionService
         protected PermissionRepositoryInterface $permissionRepository
     ) {}
 
-    public function getAllPermissions()
+    public function getAllPermissions(int $perPage = 15): LengthAwarePaginator
     {
-        return $this->permissionRepository->all();
+        return $this->permissionRepository->paginate($perPage);
     }
 
     public function getPermissionById(int $id): ?Permission

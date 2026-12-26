@@ -4,6 +4,7 @@ namespace App\Modules\Roles\Services;
 
 use App\Modules\Roles\Models\Role;
 use App\Modules\Roles\Repositories\Contracts\RoleRepositoryInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class RoleService
 {
@@ -11,9 +12,10 @@ class RoleService
         protected RoleRepositoryInterface $roleRepository
     ) {}
 
-    public function getAllRoles()
+
+    public function getAllRoles(int $perPage = 15): LengthAwarePaginator
     {
-        return $this->roleRepository->all();
+        return $this->roleRepository->paginate($perPage);
     }
 
     public function getRoleById(int $id): ?Role

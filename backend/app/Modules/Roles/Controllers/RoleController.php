@@ -8,6 +8,7 @@ use App\Modules\Roles\Requests\StoreRoleRequest;
 use App\Modules\Roles\Requests\UpdateRoleRequest;
 use App\Modules\Roles\Resources\RoleResource;
 use App\Modules\Roles\Services\RoleService;
+use Illuminate\Http\Request;
 
 class RoleController extends Controller
 {
@@ -15,15 +16,29 @@ class RoleController extends Controller
         protected RoleService $roleService
     ) {}
 
-    public function index()
+    public function index(Request $request)
     {
-        $roles = $this->roleService->getAllRoles();
+        $perPage = min(max((int) $request->query('per_page', 15), 1), 100);
 
-        return ApiResponse::success(
-            RoleResource::collection($roles)->resolve(),
-            'Roles fetched successfully'
-        );
+        $roles = $this->roleService->getAllRoles($perPage);
+
+        return ApiResponse::success([
+            'items' => RoleResource::collection(
+                $roles->getCollection()
+            )->resolve(),
+
+            'pagination' => [
+                'current_page' => $roles->currentPage(),
+                'per_page' => $roles->perPage(),
+                'total' => $roles->total(),
+                'last_page' => $roles->lastPage(),
+                'from' => $roles->firstItem(),
+                'to' => $roles->lastItem(),
+            ],
+        ], 'Roles fetched successfully');
     }
+
+
 
     public function store(StoreRoleRequest $request)
     {
