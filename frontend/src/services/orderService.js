@@ -1,14 +1,8 @@
-
 import api from './api'
 
 export default {
-    getOrders(params = {}) {
-        return api.get('/orders', { params })
-    },
-    getOrder(id) {
-        return api.get(`/orders/${id}`)
-    },
-    updateOrderStatus(id, status) {
-        return api.patch(`/orders/${id}/status`, { status })
-    }
+    getOrders: (params = {}) => api.get('/orders', { params }),
+    getOrder: (id) => api.get(`/orders/${id}`),
+    createOrder: (data) => api.post('/orders', data),
+    updateOrderStatus: (id, status) => api.patch(`/orders/${id}/status`, { status })
 }

@@ -62,6 +62,16 @@ export const useOrderStore = defineStore('orders', {
             } finally {
                 this.saving = false
             }
+        },
+        async createOrder(payload) {
+            this.saving = true
+            try {
+                const { data } = await orderService.createOrder(payload)
+                await this.fetchOrders()
+                return data.data
+            } finally {
+                this.saving = false
+            }
         }
     }
 })

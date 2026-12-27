@@ -32,7 +32,7 @@ Route::prefix('v1')->group(function () {
         Route::post('categories/upload-image', [CategoryController::class, 'uploadImage']);
         Route::apiResource('medicines', MedicineController::class);
         Route::apiResource('medicine-batches', MedicineBatchController::class);
-        Route::apiResource('orders', OrderController::class)->only(['index', 'show']);
+        Route::apiResource('orders', OrderController::class)->only(['index', 'show','store']);
         Route::patch('orders/{id}/status', [OrderController::class, 'updateStatus']);
         
         Route::prefix('stock-movements')->group(function () {

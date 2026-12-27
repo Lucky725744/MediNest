@@ -8,6 +8,7 @@ use App\Helpers\ApiResponse;
 use App\Modules\Orders\Services\OrderService;
 use App\Modules\Orders\Resources\OrderResource;
 use App\Modules\Orders\Requests\UpdateOrderStatusRequest;
+use App\Modules\Orders\Requests\StoreOrderRequest;
 
 class OrderController extends Controller
 {
@@ -31,6 +32,17 @@ class OrderController extends Controller
                 'to' => $orders->lastItem(),
             ],
         ], 'Orders fetched successfully.');
+    }
+
+    public function store(StoreOrderRequest $request)
+    {
+        $order = $this->orderService->createOrder($request->validated());
+
+        return ApiResponse::success(
+            new OrderResource($order),
+            'Order created successfully.',
+            201
+        );
     }
 
     public function show(int $id)
