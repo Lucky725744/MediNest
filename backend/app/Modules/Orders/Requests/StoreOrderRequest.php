@@ -3,6 +3,7 @@
 namespace App\Modules\Orders\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreOrderRequest extends FormRequest
 {
@@ -14,21 +15,29 @@ class StoreOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'user_id' => ['required', 'integer', 'exists:users,id'],
+
+            'shipping_address_id' => [
+                'required',
+                'integer',
+                Rule::exists('shipping_addresses', 'id')
+                    ->where('user_id', $this->input('user_id')),
+            ],
+
             'items' => ['required', 'array', 'min:1'],
-            'user_id' => ['required', 'exists:users,id'],
-            'items.*.medicine_id' => ['required', 'exists:medicines,id', 'distinct'],
+            'items.*.medicine_id' => ['required', 'integer', 'exists:medicines,id', 'distinct'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
-            'shipping_name' => ['required', 'string', 'max:255'],
-            'shipping_phone' => ['required', 'string', 'max:20'],
-            'shipping_email' => ['nullable', 'email', 'max:255'],
-            'shipping_address_line1' => ['required', 'string', 'max:255'],
-            'shipping_address_line2' => ['nullable', 'string', 'max:255'],
-            'shipping_city' => ['required', 'string', 'max:100'],
-            'shipping_state' => ['required', 'string', 'max:100'],
-            'shipping_postal_code' => ['required', 'string', 'max:20'],
-            'shipping_country' => ['required', 'string', 'max:100'],
-            'payment_method' => ['required', 'string', 'max:50'],
-            'notes' => ['nullable', 'string'],
+
+            'payment_method' => ['nullable', 'string', 'max:50'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'shipping_address_id.required' => 'Please select a shipping address.',
+            'shipping_address_id.exists' => 'The selected shipping address does not belong to this customer.',
         ];
     }
 }

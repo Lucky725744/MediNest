@@ -34,7 +34,7 @@ class OrderRepository implements OrderRepositoryInterface
 
     public function findById(int $id): ?Order
     {
-        return Order::with(['user', 'items.medicine', 'items.medicineBatch'])->find($id);
+        return Order::with(['user', 'shippingAddress', 'items.medicine', 'items.medicineBatch'])->find($id);
     }
 
     public function create(array $data): Order

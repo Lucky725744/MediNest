@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use App\Modules\ShippingAddresses\Models\ShippingAddress;
 
 class OrderService
 {
@@ -38,39 +39,53 @@ class OrderService
     public function createOrder(array $data): Order
     {
         return DB::transaction(function () use ($data) {
-            $items = $this->prepareOrderItems($data['items']);
-            $subtotal = collect($items)->sum('total_amount');
+            $address = ShippingAddress::where('id', $data['shipping_address_id'])
+                ->where('user_id', $data['user_id'])
+                ->firstOrFail();
+
+            $preparedItems = $this->prepareOrderItems($data['items']);
+
+            $subtotal = collect($preparedItems)->sum('total_amount');
 
             $order = $this->orderRepository->create([
                 'order_number' => 'ORD-' . strtoupper(Str::random(10)),
                 'user_id' => $data['user_id'],
+                'shipping_address_id' => $address->id,
                 'status' => OrderStatus::PENDING,
                 'payment_status' => PaymentStatus::PENDING,
-                'payment_method' => $data['payment_method'],
+                'payment_method' => $data['payment_method'] ?? null,
                 'subtotal' => $subtotal,
                 'discount' => 0,
                 'shipping_charge' => 0,
                 'tax_amount' => 0,
                 'total_amount' => $subtotal,
-                'shipping_name' => $data['shipping_name'],
-                'shipping_phone' => $data['shipping_phone'],
-                'shipping_email' => $data['shipping_email'] ?? null,
-                'shipping_address_line1' => $data['shipping_address_line1'],
-                'shipping_address_line2' => $data['shipping_address_line2'] ?? null,
-                'shipping_city' => $data['shipping_city'],
-                'shipping_state' => $data['shipping_state'],
-                'shipping_postal_code' => $data['shipping_postal_code'],
-                'shipping_country' => $data['shipping_country'],
+
+                // Shipping address snapshot
+                'shipping_name' => $address->name,
+                'shipping_phone' => $address->phone,
+                'shipping_email' => $address->email,
+                'shipping_address_line1' => $address->address_line1,
+                'shipping_address_line2' => $address->address_line2,
+                'shipping_city' => $address->city,
+                'shipping_state' => $address->state,
+                'shipping_postal_code' => $address->postal_code,
+                'shipping_country' => $address->country,
+
                 'notes' => $data['notes'] ?? null,
                 'placed_at' => now(),
             ]);
 
-            foreach ($items as $item) {
+            foreach ($preparedItems as $item) {
                 $order->items()->create($item);
                 $this->deductStock($item, $order);
             }
 
-            return $order->load(['user', 'items.medicine', 'items.medicineBatch']);
+            return $order->load([
+                'user',
+                'shippingAddress',
+                'items.medicine',
+                'items.medicineBatch',
+            ]);
         });
     }
 

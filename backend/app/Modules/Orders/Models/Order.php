@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Users\Models\User;
 use App\Modules\Orders\Enums\OrderStatus;
 use App\Modules\Orders\Enums\PaymentStatus;
+use App\Modules\ShippingAddresses\Models\ShippingAddress;
 
 class Order extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'order_number', 'user_id', 'status', 'payment_status',
+        'order_number', 'user_id','shipping_address_id', 'status', 'payment_status',
         'payment_method', 'subtotal', 'discount', 'shipping_charge',
         'tax_amount', 'total_amount', 'notes', 'placed_at'
     ];
@@ -40,5 +41,10 @@ class Order extends Model
     public function items()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function shippingAddress()
+    {
+        return $this->belongsTo(ShippingAddress::class,'shipping_address_id');
     }
 }

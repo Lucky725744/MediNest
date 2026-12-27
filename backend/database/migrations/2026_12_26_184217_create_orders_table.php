@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,7 +11,10 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->string('order_number')->unique();
+
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('shipping_address_id')->nullable()
+                ->constrained('shipping_addresses')->nullOnDelete();
 
             $table->string('status', 30)->default('PENDING');
             $table->string('payment_status', 30)->default('PENDING');
@@ -24,6 +26,7 @@ return new class extends Migration
             $table->decimal('tax_amount', 12, 2)->default(0);
             $table->decimal('total_amount', 12, 2);
 
+            // Shipping address snapshot
             $table->string('shipping_name');
             $table->string('shipping_phone', 20);
             $table->string('shipping_email')->nullable();
