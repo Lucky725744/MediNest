@@ -1,9 +1,8 @@
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import AppSectionCard from '../../components/common/AppSectionCard.vue'
 import AppStatusBadge from '../../components/common/AppStatusBadge.vue'
-
 
 const props = defineProps({
     order: { type: Object, default: null },
@@ -19,6 +18,16 @@ const statuses = [
     'RETURN_REJECTED', 'RETURNED'
 ]
 
+const selectedStatus = ref('')
+
+watch(
+    () => props.order?.status,
+    status => {
+        selectedStatus.value = status?.value || status || ''
+    },
+    { immediate: true }
+)
+
 const formatPrice = value =>
     `₹${Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`
 
@@ -27,12 +36,17 @@ const formatDate = value =>
 
 const items = computed(() => props.order?.items || [])
 const shipping = computed(() => props.order?.shipping_address || {})
-const selectedStatus = computed(() => props.order?.status?.value || props.order?.status || '')
 
-const updateStatus = event => {
-    if (event.target.value) emit('update-status', event.target.value)
+const updateStatus = () => {
+    if (
+        selectedStatus.value &&
+        selectedStatus.value !== (props.order?.status?.value || props.order?.status)
+    ) {
+        emit('update-status', selectedStatus.value)
+    }
 }
 </script>
+
 
 <template>
     <div v-if="order" class="space-y-5">
@@ -176,14 +190,23 @@ const updateStatus = event => {
 
         <!-- Update Status -->
         <AppSectionCard title="Update Order Status">
-            <Select
-                :model-value="selectedStatus"
-                :options="statuses"
-                placeholder="Select status"
-                class="w-full"
-                :disabled="saving"
-                @change="updateStatus"
-            />
+            <div class="flex flex-col sm:flex-row gap-3">
+                <Select
+                    v-model="selectedStatus"
+                    :options="statuses"
+                    placeholder="Select status"
+                    class="w-48"
+                    :disabled="saving"
+                />
+
+                <Button
+                    label="Update Status"
+                    icon="pi pi-check"
+                    :loading="saving"
+                    :disabled="!selectedStatus || selectedStatus === (order.status?.value || order.status)"
+                    @click="updateStatus"
+                />
+            </div>
         </AppSectionCard>
     </div>
 

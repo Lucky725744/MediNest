@@ -8,10 +8,8 @@ import AppDetailsDrawer from '../../../components/common/AppDetailsDrawer.vue'
 import ShippingAddressList from '../../../components/shipping-addresses/ShippingAddressList.vue'
 import ShippingAddressForm from '../../../components/shipping-addresses/ShippingAddressForm.vue'
 import ShippingAddressDetails from '../../../components/shipping-addresses/ShippingAddressDetails.vue'
-import { useToast } from 'openvue/usetoast'
 
 const store = useShippingAddressStore()
-const toast = useToast()
 const formVisible = ref(false)
 const detailsVisible = ref(false)
 const selectedAddress = ref(null)
