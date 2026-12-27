@@ -31,4 +31,9 @@ class Medicine extends Model
     {
         return $this->hasMany(MedicineBatch::class);
     }
+
+    protected static function newFactory()
+    {
+        return \Database\Factories\MedicineFactory::new();
+    }
 }

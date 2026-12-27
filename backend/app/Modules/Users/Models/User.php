@@ -59,4 +59,9 @@ class User extends Authenticatable
             })
             ->exists();
     }
+
+    protected static function newFactory()
+    {
+        return \Database\Factories\UserFactory::new();
+    }
 }
