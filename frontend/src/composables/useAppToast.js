@@ -3,11 +3,11 @@ import { useToast } from 'openvue/usetoast'
 export default function useAppToast() {
     const toast = useToast()
 
-    const success = (message, summary = 'Success') => {
+    const showSuccess = (message, summary = 'Success') => {
         toast.add({ severity: 'success', summary, detail: message, life: 3000 })
     }
 
-    const error = (message, summary = 'Error') => {
+    const showError = (message, summary = 'Error') => {
         toast.add({ severity: 'error', summary, detail: message, life: 4000 })
     }
 
@@ -19,5 +19,5 @@ export default function useAppToast() {
         toast.add({ severity: 'info', summary, detail: message, life: 3000 })
     }
 
-    return { success, error, warning, info }
+    return { showSuccess, showError, warning, info }
 }

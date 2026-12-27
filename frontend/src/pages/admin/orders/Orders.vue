@@ -12,7 +12,7 @@ import OrderForm from '../../../components/orders/OrderForm.vue'
 import useAppToast from '../../../composables/useAppToast.js'
 
 const store = useOrderStore()
-const { success, error: showError } = useAppToast()
+const { showSuccess, showError } = useAppToast()
 
 
 const detailsVisible = ref(false)
@@ -44,10 +44,9 @@ const openCreate = () => {
 
 const handleStatusUpdate = async status => {
     try {
-        console.log('test');
         await store.updateOrderStatus(store.selectedOrder.id, status)
         await store.getOrder(store.selectedOrder.id)
-        success('Order status updated successfully.')
+        showSuccess('Order status updated successfully.')
         fetchOrders()
     } catch (error) {
         showError(error.response?.data?.message || 'Unable to update order status.')
@@ -59,7 +58,7 @@ const handleCreate = async payload => {
         await store.createOrder(payload)
         formVisible.value = false
         orderFormRef.value?.resetForm()
-        showSuccess(toast, 'Order created successfully.')
+        showSuccess('Order created successfully.')
         await fetchOrders()
     } catch (error) {
         showError(toast, error.response?.data?.message || 'Failed to create order.')
