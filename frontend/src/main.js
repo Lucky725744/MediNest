@@ -25,10 +25,7 @@ import FloatLabel from 'openvue/floatlabel';
 import Tag from 'openvue/tag';
 import DatePicker from 'openvue/datepicker';
 import InputNumber from 'openvue/inputnumber';
-
-
-
-
+import Message from 'openvue/message'
 
 import App from './App.vue'
 import router from './router'
@@ -61,6 +58,7 @@ app.component('FloatLabel', FloatLabel)
 app.component('Tag', Tag)
 app.component('DatePicker', DatePicker)
 app.component('InputNumber', InputNumber)
+app.component('Message', Message)
 
 
 app.mount('#app')

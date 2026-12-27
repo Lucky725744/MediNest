@@ -13,6 +13,7 @@ import MedicineBatches from '../pages/admin/MedicineBatches/MedicineBatches.vue'
 import StockMovements from '../pages/admin/inventory/StockMovements.vue'
 import Orders from '../pages/admin/orders/Orders.vue'
 import ShippingAddresses from '../pages/admin/shipping-addresses/ShippingAddresses.vue'
+import { useAuthStore } from '../stores/authStore'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -38,6 +39,24 @@ const router = createRouter({
         },
         { path: '/', redirect: '/admin/dashboard' }
     ]
+})
+
+router.beforeEach(async (to, from, next) => {
+    const authStore = useAuthStore()
+
+    if (!authStore.initialized) {
+        await authStore.initializeAuth()
+    }
+
+    if (authStore.isAuthenticated && ['/login', '/register'].includes(to.path)) {
+        return next('/admin/dashboard')
+    }
+
+    if (to.path.startsWith('/admin') && !authStore.isAuthenticated) {
+        return next('/login')
+    }
+
+    next()
 })
 
 export default router
