@@ -4,61 +4,69 @@ import { ref, onMounted } from 'vue'
 import { useOrderStore } from '../../../stores/orderStore'
 import AppPageHeader from '../../../components/common/AppPageHeader.vue'
 import AppDetailsDrawer from '../../../components/common/AppDetailsDrawer.vue'
+import AppFormDrawer from '../../../components/common/AppFormDrawer.vue'
 import OrderList from '../../../components/orders/OrderList.vue'
 import OrderFilters from '../../../components/orders/OrderFilters.vue'
 import OrderDetails from '../../../components/orders/OrderDetails.vue'
 import OrderForm from '../../../components/orders/OrderForm.vue'
-import AppFormDrawer from '../../../components/common/AppFormDrawer.vue'
 import { useToast } from 'openvue/usetoast'
+import { showSuccess, showError } from '../../../utils/toast.js'
 
 const store = useOrderStore()
+const toast = useToast()
+
 const detailsVisible = ref(false)
 const formVisible = ref(false)
-const toast = useToast()
+const orderFormRef = ref(null)
 
 const fetchOrders = () => store.fetchOrders()
 
-const handleFilter = (filters) => {
+const handleFilter = filters => {
     Object.assign(store.filters, filters)
     store.pagination.current_page = 1
     fetchOrders()
 }
 
-const handlePage = (event) => {
+const handlePage = event => {
     store.pagination.current_page = event.page + 1
     store.pagination.per_page = event.rows
     fetchOrders()
 }
 
-const handleStatusUpdate = async (status) => {
-    try {
-        await store.updateOrderStatus(store.selectedOrder.id, status)
-    } catch (error) {
-        console.error(error)
-    }
-}
-
-const openView = async (order) => {
+const openView = async order => {
     await store.getOrder(order.id)
     detailsVisible.value = true
 }
+
 const openCreate = () => {
     formVisible.value = true
 }
 
-const handleCreate = async (payload) => {
+const handleStatusUpdate = async status => {
+    try {
+        await store.updateOrderStatus(store.selectedOrder.id, status)
+        await store.getOrder(store.selectedOrder.id)
+        showSuccess(toast, 'Order status updated successfully.')
+        fetchOrders()
+    } catch (error) {
+        showError(toast, error.response?.data?.message || 'Unable to update order status.')
+    }
+}
+
+const handleCreate = async payload => {
     try {
         await store.createOrder(payload)
         formVisible.value = false
-        toast.add({ severity: 'success', summary: 'Success', detail: 'Order created successfully.', life: 3000 })
+        orderFormRef.value?.resetForm()
+        showSuccess(toast, 'Order created successfully.')
+        await fetchOrders()
     } catch (error) {
-        toast.add({ severity: 'error', summary: 'Error', detail: error.response?.data?.message || 'Failed to create order.', life: 3000 })
+        showError(toast, error.response?.data?.message || 'Failed to create order.')
     }
 }
 
 onMounted(fetchOrders)
 </script>
-
 
 <template>
     <div class="space-y-5">
@@ -88,13 +96,20 @@ onMounted(fetchOrders)
             />
         </AppDetailsDrawer>
 
-        <AppFormDrawer v-model:visible="formVisible" title="Create Order" width="750px">
+        <AppFormDrawer
+            v-model="formVisible"
+            title="Create Order"
+            subtitle="Create a new customer order"
+            width="750px"
+            submit-label="Create Order"
+            :loading="store.saving"
+            :submit-disabled="!orderFormRef?.canSubmit"
+            @submit="orderFormRef?.submit()"
+        >
             <OrderForm
-                :saving="store.saving"
+                ref="orderFormRef"
                 @submit="handleCreate"
-                @cancel="formVisible = false"
             />
         </AppFormDrawer>
     </div>
 </template>
-

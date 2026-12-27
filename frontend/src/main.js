@@ -24,6 +24,8 @@ import AutoComplete from 'openvue/autocomplete';
 import FloatLabel from 'openvue/floatlabel';
 import Tag from 'openvue/tag';
 import DatePicker from 'openvue/datepicker';
+import InputNumber from 'openvue/inputnumber';
+
 
 
 
@@ -58,6 +60,7 @@ app.component('AutoComplete', AutoComplete)
 app.component('FloatLabel', FloatLabel)
 app.component('Tag', Tag)
 app.component('DatePicker', DatePicker)
+app.component('InputNumber', InputNumber)
 
 
 app.mount('#app')

@@ -44,7 +44,6 @@ class OrderService
                 ->firstOrFail();
 
             $preparedItems = $this->prepareOrderItems($data['items']);
-
             $subtotal = collect($preparedItems)->sum('total_amount');
 
             $order = $this->orderRepository->create([
@@ -59,8 +58,6 @@ class OrderService
                 'shipping_charge' => 0,
                 'tax_amount' => 0,
                 'total_amount' => $subtotal,
-
-                // Shipping address snapshot
                 'shipping_name' => $address->name,
                 'shipping_phone' => $address->phone,
                 'shipping_email' => $address->email,
@@ -70,13 +67,13 @@ class OrderService
                 'shipping_state' => $address->state,
                 'shipping_postal_code' => $address->postal_code,
                 'shipping_country' => $address->country,
-
                 'notes' => $data['notes'] ?? null,
                 'placed_at' => now(),
             ]);
 
+            $this->orderRepository->createItems($order, $preparedItems);
+
             foreach ($preparedItems as $item) {
-                $order->items()->create($item);
                 $this->deductStock($item, $order);
             }
 

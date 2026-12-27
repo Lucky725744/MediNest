@@ -1,4 +1,3 @@
-
 <script setup>
 defineProps({
     modelValue: Boolean,
@@ -6,7 +5,8 @@ defineProps({
     subtitle: String,
     width: { type: String, default: '38rem' },
     loading: Boolean,
-    submitLabel: { type: String, default: 'Save' }
+    submitLabel: { type: String, default: 'Save' },
+    submitDisabled: Boolean
 })
 
 const emit = defineEmits(['update:modelValue', 'submit'])
@@ -43,6 +43,7 @@ const emit = defineEmits(['update:modelValue', 'submit'])
                 <Button
                     :label="submitLabel"
                     :loading="loading"
+                    :disabled="submitDisabled"
                     @click="emit('submit')"
                 />
             </div>
