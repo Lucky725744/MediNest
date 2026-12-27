@@ -9,6 +9,7 @@ use App\Modules\Orders\Services\OrderService;
 use App\Modules\Orders\Resources\OrderResource;
 use App\Modules\Orders\Requests\UpdateOrderStatusRequest;
 use App\Modules\Orders\Requests\StoreOrderRequest;
+use App\Modules\Orders\Enums\OrderStatus;
 
 class OrderController extends Controller
 {
@@ -57,9 +58,12 @@ class OrderController extends Controller
     {
         $order = $this->orderService->updateOrderStatus(
             $id,
-            \App\Modules\Orders\Enums\OrderStatus::from($request->validated('status'))
+            OrderStatus::from($request->validated('status'))
         );
 
-        return ApiResponse::success(new OrderResource($order), 'Order status updated successfully.');
+        return ApiResponse::success(
+            new OrderResource($order),
+            'Order status updated successfully.'
+        );
     }
 }

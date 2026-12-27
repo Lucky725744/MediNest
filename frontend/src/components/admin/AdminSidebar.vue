@@ -19,6 +19,7 @@ const groups = [
         label: 'MANAGEMENT',
         items: [
             { label: 'Users', icon: 'pi pi-users', to: '/admin/users' },
+            { label: 'Shipping Addresses', icon: 'pi pi-map-marker', to: '/admin/shipping-addresses' },
             { label: 'Roles & Permissions', icon: 'pi pi-shield', to: '/admin/roles' },
             { label: 'Categories', icon: 'pi pi-th-large', to: '/admin/categories' },
             { label: 'Medicines', icon: 'pi pi-box', to: '/admin/medicines' },

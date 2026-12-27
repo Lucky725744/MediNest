@@ -12,6 +12,7 @@ import Medicines from '../pages/admin/medicines/Medicines.vue'
 import MedicineBatches from '../pages/admin/MedicineBatches/MedicineBatches.vue'
 import StockMovements from '../pages/admin/inventory/StockMovements.vue'
 import Orders from '../pages/admin/orders/Orders.vue'
+import ShippingAddresses from '../pages/admin/shipping-addresses/ShippingAddresses.vue'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -31,7 +32,8 @@ const router = createRouter({
                 { path: 'medicines', component: Medicines, meta: { title: 'admin-medicines' } },
                 { path: 'inventory/medicine-batches', component: MedicineBatches, meta: { title: 'medicine-batches' } },
                 { path: 'inventory/stock-movements', component: StockMovements, meta: { title: 'stock-movements' } },
-                { path: 'orders', component: Orders, meta: { title: 'admin-orders' } }
+                { path: 'orders', component: Orders, meta: { title: 'admin-orders' } },
+                { path: 'shipping-addresses', component: ShippingAddresses, meta: { title: 'admin-shipping-addresses' } }
             ]
         },
         { path: '/', redirect: '/admin/dashboard' }

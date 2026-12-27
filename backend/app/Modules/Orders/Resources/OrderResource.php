@@ -22,8 +22,10 @@ class OrderResource extends JsonResource
             'total_amount' => $this->total_amount,
             'notes' => $this->notes,
             'placed_at' => $this->placed_at,
+            'shipping_address_id' => $this->shipping_address_id,
 
             'shipping_address' => [
+                'id' => $this->shipping_address_id,
                 'name' => $this->shipping_name,
                 'phone' => $this->shipping_phone,
                 'email' => $this->shipping_email,

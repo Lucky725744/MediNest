@@ -21,7 +21,8 @@ class DatabaseSeeder extends Seeder
              UsersSeeder::class,
              CategorySeeder::class,
              MedicineSeeder::class,
-             MedicineBatchSeeder::class
+             MedicineBatchSeeder::class,
+             ShippingAddressSeeder::class,
         ]);
 
     }
